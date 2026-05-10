@@ -1,0 +1,51 @@
+# Reproducibility config — Cora node classification: GCN(BoW) vs. GCN(LLM-encoded).
+# This experiment instantiates the survey's "LLM-as-feature-encoder" universal-GFM
+# slot of the Backbone x Pretraining x Adaptation cube
+# (Backbone = GCN, Pretraining = none, Adaptation = full fine-tune).
+
+experiment:
+  name: cora_gcn_bow_vs_llm
+  seeds: [0, 1, 2, 3, 4]
+  device: auto              # auto = cuda > mps > cpu
+
+dataset:
+  name: Cora                # Planetoid Cora; downloads automatically into ./data
+  root: ./data
+
+model:
+  hidden_dim: 64
+  dropout: 0.5
+  num_layers: 2
+
+training:
+  epochs: 200
+  lr: 0.01
+  weight_decay: 5.0e-4
+  patience: 50              # early-stopping patience on val loss
+
+llm_encoder:
+  # Used for the "LLM-encoded" variant. Sentence-Transformers MiniLM is small,
+  # CPU-friendly, and the same family used by several GFM papers as a feature encoder.
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  max_seq_length: 256
+  cache_dir: ./data/llm_cache
+
+# 2x2 ablation: structure (MLP vs GCN) x features (BoW vs LLM-verbalized).
+# This isolates two of the survey's central claims:
+#   (a) graph structure is a strong inductive bias on its own (GCN > MLP);
+#   (b) LM-as-encoder only helps when the verbalization carries real semantics
+#       -- on Cora the public release ships no raw text, so the LLM features
+#       degrade gracefully rather than magically improving over BoW.
+variants:
+  - name: mlp_bow            # no graph, original features
+    arch: mlp
+    feature_source: bow
+  - name: gcn_bow            # graph + original features (standard reference)
+    arch: gcn
+    feature_source: bow
+  - name: mlp_llm            # no graph, LLM-encoded features
+    arch: mlp
+    feature_source: llm
+  - name: gcn_llm            # graph + LLM-encoded features
+    arch: gcn
+    feature_source: llm

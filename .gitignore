@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+
+# Reproducibility artifacts (datasets + caches are large; keep results/ tracked)
+reproducibility/data/Cora/
+reproducibility/data/llm_cache/
+reproducibility/data/*.zip
+
+# Slide build artifacts (committed copies live alongside slides.md)
+slides/*.html
+
+# Video raw files (only the final upload + script live in the repo)
+video/*.mov
+video/*.mp4
+video/*.mkv
+!video/README.md
