@@ -4,7 +4,7 @@ A paraphrased technical deep-dive into **Wang, Z., Zhang, Z., Liu, J., Liu, M., 
 
 [![Paper](https://img.shields.io/badge/arXiv-2505.15116-b31b1b.svg)](https://arxiv.org/abs/2505.15116)
 [![Medium](https://img.shields.io/badge/Medium-Article-12100E.svg)](https://medium.com/p/b75956bc7a18)
-[![YouTube](https://img.shields.io/badge/YouTube-Walkthrough-FF0000.svg)](https://youtu.be/aircAruvnKk)
+[![YouTube](https://img.shields.io/badge/YouTube-Walkthrough-FF0000.svg)](https://youtu.be/mf2mTjHSbF4)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C.svg)](https://pytorch.org/)
@@ -18,7 +18,7 @@ A paraphrased technical deep-dive into **Wang, Z., Zhang, Z., Liu, J., Liu, M., 
 | Resource | URL |
 |---|---|
 | Medium article | <https://medium.com/p/b75956bc7a18> |
-| Video walkthrough | <https://youtu.be/aircAruvnKk> |
+| Video walkthrough | <https://youtu.be/mf2mTjHSbF4> |
 | Slide deck (PDF) | [`slides/slides.pdf`](slides/slides.pdf) |
 | Slide deck (PPTX) | [`slides/slides.pptx`](slides/slides.pptx) |
 | Reproduction code | [`reproducibility/`](reproducibility/) |
